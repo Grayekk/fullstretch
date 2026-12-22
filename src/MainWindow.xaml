@@ -24,6 +24,7 @@
                         <ListBoxItem Content="Zapisane" Style="{StaticResource Segment}"/>
                     </ListBox>
                 </Border>
+                <TextBlock x:Name="VersionText" DockPanel.Dock="Bottom" FontSize="12" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" Margin="0,8,0,-4"/>
                 <Button x:Name="RescueButton" DockPanel.Dock="Bottom" Content="Przywróć ustawienia monitorów" Style="{StaticResource SecondaryButton}"
                         FontSize="13" MinHeight="38" Margin="6,8,8,0" Click="Rescue_Click"
                         ToolTip="Gdyby ekran został w złej rozdzielczości: wszystkie monitory wracają do ustawień z Windows."/>

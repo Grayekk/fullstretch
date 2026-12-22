@@ -46,6 +46,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         ShowLook();
+        VersionText.Text = $"v{typeof(App).Assembly.GetName().Version?.ToString(3)}";
         RatioBox.ItemsSource = Ratios;
         Windows.ItemsSource = windows;
         LoadMonitors();
