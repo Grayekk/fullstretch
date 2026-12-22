@@ -70,6 +70,7 @@ Jeśli gra ma własny wybór rozdzielczości, ustaw w niej tę samą co w progra
 | ⚡ **Autostart** | włącza się sam po kilku sekundach w oknie gry (FullStretch musi być uruchomiony) |
 | 🖱️ **Kursor** | nie ucieka na inne monitory; klawisz **Windows** go uwalnia, kliknięcie w grę blokuje znowu |
 | 🪟 **Porządek** | okna przestawione przez zmianę rozdzielczości wracają na swoje miejsca |
+| 🎨 **Wygląd** | ciemny albo jasny tryb i 8 kolorów: czerwony, pomarańczowy, żółty, zielony, niebieski, indygo, fioletowy, biały |
 | 🛟 **Awaryjnie** | pulpit wraca do normy po zamknięciu gry i po awarii programu; jest też przycisk *Przywróć ustawienia monitorów* |
 
 <table>
@@ -78,6 +79,8 @@ Jeśli gra ma własny wybór rozdzielczości, ustaw w niej tę samą co w progra
     <td align="center" valign="top"><img src="docs/active.png" width="420" alt="Ekran włączonego trybu: ikona gry, ustawienia i przycisk Wyłącz i przywróć pulpit"><br><sub>Włączony tryb</sub></td>
   </tr>
 </table>
+
+<p align="center"><img src="docs/colors.png" alt="FullStretch w ośmiu wersjach: ciemny tryb w kolorze pomarańczowym, zielonym, niebieskim i fioletowym, jasny w czerwonym, żółtym, indygo i czarnym"><br><sub>Kolor i tryb – przycisk <i>Wygląd</i></sub></p>
 
 <details><summary>❓ Dlaczego ekran mruga przy włączaniu?</summary>
 
@@ -95,7 +98,7 @@ trafia tam, gdzie celujesz. Tryb z czarnymi pasami nie zmienia rozdzielczości, 
 - **Anti-cheat** – program nie wstrzykuje niczego do gry; zmienia tylko jej okno i rozdzielczość monitora. Nie ma jednak
   gwarancji, jak zareaguje konkretne zabezpieczenie.
 
-To pierwsza wersja, sprawdzona na Windows 11 na oknach testowych. Napisz w [Issues](../../issues), jak działa z Twoją grą.
+Program jest nowy, sprawdzony na Windows 11 na oknach testowych. Napisz w [Issues](../../issues), jak działa z Twoją grą.
 
 </details>
 
@@ -166,7 +169,10 @@ If the game has its own resolution setting, use the same one as in the app.
 | ⚡ **Auto-start** | turns on after a few seconds in the game window (FullStretch has to be running) |
 | 🖱️ **Cursor** | stays off your other monitors; the **Windows** key frees it, a click in the game locks it again |
 | 🪟 **Tidy** | windows moved around by the resolution change return to their places |
+| 🎨 **Look** | dark or light mode and 8 colors: red, orange, yellow, green, blue, indigo, violet, white |
 | 🛟 **Safety net** | the desktop recovers when the game closes or the app crashes; there is also a *restore monitor settings* button |
+
+<p align="center"><img src="docs/colors.png" alt="FullStretch in eight looks: dark mode in orange, green, blue and violet, light mode in red, yellow, indigo and black"><br><sub>Color and mode – the <i>Wygląd</i> (Look) button</sub></p>
 
 <details><summary>❓ Why does the screen flicker when it turns on?</summary>
 
@@ -184,7 +190,7 @@ cursor lands where you aim. Black bars mode doesn't change the resolution, so no
 - **Anti-cheat** – nothing is injected into the game; the app only changes its window and the monitor's resolution.
   There is still no guarantee how a particular anti-cheat will react.
 
-This is the first version, tested on Windows 11 with test windows. Let me know in [Issues](../../issues) how it works with your game.
+The app is new and has been tested on Windows 11 with test windows. Let me know in [Issues](../../issues) how it works with your game.
 
 </details>
 

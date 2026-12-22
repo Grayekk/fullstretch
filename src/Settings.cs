@@ -23,6 +23,8 @@ public class Settings
     static readonly string FilePath = Path.Combine(Root, "FullStretch", "settings.json");
 
     public Profile Last { get; set; } = new();
+    public string Color { get; set; } = "orange";
+    public bool Light { get; set; }
     public Dictionary<string, Profile> Games { get; set; } = [];
 
     public static Settings Load()

@@ -3,8 +3,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Interop;
-using System.Windows.Media;
 using System.Windows.Threading;
 using static FullStretch.Native;
 
@@ -45,6 +45,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ShowLook();
         RatioBox.ItemsSource = Ratios;
         Windows.ItemsSource = windows;
         LoadMonitors();
@@ -78,7 +79,40 @@ public partial class MainWindow : Window
     void Say(string text, bool error = false)
     {
         Status.Text = text;
-        Status.Foreground = (Brush)FindResource(error ? "Error" : "Muted");
+        Status.SetResourceReference(TextBlock.ForegroundProperty, error ? "Error" : "Muted");
+    }
+
+    // ---- wygląd ----
+
+    void ShowLook()
+    {
+        Appearance.Apply(Resources, settings.Color, settings.Light);
+        showing = true;
+        ThemeBox.SelectedIndex = settings.Light ? 1 : 0;
+        ColorBox.ItemsSource = null; // kółka mają inne odcienie w jasnym i ciemnym trybie
+        ColorBox.ItemsSource = Appearance.Colors;
+        ColorBox.SelectedItem = Appearance.Colors.FirstOrDefault(c => c.Key == settings.Color) ?? Appearance.Colors[1];
+        showing = false;
+    }
+
+    void Look_Click(object s, RoutedEventArgs e) =>
+        LookPanel.Visibility = LookPanel.IsVisible ? Visibility.Collapsed : Visibility.Visible;
+
+    void LookPanel_KeyDown(object s, KeyEventArgs e)
+    {
+        if (e.Key != System.Windows.Input.Key.Escape) return;
+        LookPanel.Visibility = Visibility.Collapsed;
+        LookButton.Focus();
+    }
+
+    void Look_Changed(object s, SelectionChangedEventArgs e)
+    {
+        if (showing || !ready || ColorBox.SelectedItem is not AccentColor color) return;
+        bool themeChanged = settings.Light != (ThemeBox.SelectedIndex == 1);
+        settings.Color = color.Key;
+        settings.Light = ThemeBox.SelectedIndex == 1;
+        settings.Save();
+        if (themeChanged) ShowLook(); else Appearance.Apply(Resources, settings.Color, settings.Light);
     }
 
     // ---- lista okien ----
